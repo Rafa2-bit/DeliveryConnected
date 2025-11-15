@@ -52,7 +52,7 @@ Para rodar o projeto localmente, siga estes passos:
 1. **Clone o Repositório:**
 
     ```bash
-    git clone [https://www.youtube.com/watch?v=m_6f3r-fwsE](https://www.youtube.com/watch?v=m_6f3r-fwsE)
+    git clone https://github.com/Rafa2-bit/DeliveryConnected.git
     ```
 
 2. **Configurar o Ambiente (Docker):**
