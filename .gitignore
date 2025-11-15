@@ -1,0 +1,40 @@
+# Dependências
+# A pasta node_modules em todos os projetos (backend, frontend-web, frontend-app)
+**/node_modules
+
+# Logs
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log*
+lerna-debug.log*
+
+# Variáveis de Ambiente e Configurações de Segurança
+# Contém senhas, chaves de API, etc.
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# Build artifacts (Arquivos gerados)
+# Pastas de build do Next.js e outros
+.next
+/out
+/build
+/dist
+
+# Editor/IDE files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+# Windows/macOS files
+Thumbs.db
+.DS_Store
+
+# Coisas específicas do Mobile (React Native/Expo)
+# Arquivos de build do Android e iOS
+android/
+ios/
