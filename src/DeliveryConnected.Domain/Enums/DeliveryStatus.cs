@@ -1,0 +1,1 @@
+public enum DeliveryStatus { Accepted, PickedUp, Delivered, Cancelled }

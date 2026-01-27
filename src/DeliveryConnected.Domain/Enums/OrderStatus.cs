@@ -1,0 +1,1 @@
+public enum OrderStatus { Created, Ready, Cancelled }

@@ -1,0 +1,1 @@
+public enum CourierStatus { Offline, Online, Busy }

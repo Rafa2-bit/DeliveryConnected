@@ -1,0 +1,1 @@
+public enum SwapStatus { Pending, Approved, Rejected }
