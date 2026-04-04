@@ -14,7 +14,7 @@ lerna-debug.log*
 .env.local
 .env.development.local
 .env.production.local
-/src/DeliveryConnected.API/appsettings.json
+src/DeliveryConnected.API/*.json
 
 # Build artifacts (Arquivos gerados)
 # Pastas de build do Next.js e outros
@@ -30,6 +30,7 @@ lerna-debug.log*
 !.vscode/launch.json
 !.vscode/extensions.json
 .idea/
+!.vs
 
 # Windows/macOS files
 Thumbs.db
