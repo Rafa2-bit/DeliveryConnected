@@ -1,1 +1,1 @@
-public enum DeliveryStatus { Accepted, PickedUp, Delivered, Cancelled }
+public enum DeliveryStatus { Accepted = 1, PickedUp, Delivered, Cancelled }
