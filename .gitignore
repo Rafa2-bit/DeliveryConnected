@@ -40,3 +40,43 @@ Thumbs.db
 # Arquivos de build do Android e iOS
 android/
 ios/
+# ─── .NET ────────────────────────────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.swp
+
+# Publicação
+publish/
+out/
+
+# Migrations geradas (opcional — alguns times commitam, outros não)
+# Se quiser commitar as migrations, remova as linhas abaixo:
+# **/Migrations/
+
+# ─── Configurações sensíveis ──────────────────────────────────────────────────
+appsettings.Production.json
+appsettings.Staging.json
+
+# ─── Node / Frontend ─────────────────────────────────────────────────────────
+node_modules/
+.next/
+dist/
+.turbo/
+*.tsbuildinfo
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+# Não ignora docker-compose.yml — ele deve ser commitado
+# Ignora override local (configurações pessoais de dev)
+docker-compose.override.yml
+
+# ─── IDE ─────────────────────────────────────────────────────────────────────
+.idea/
+*.DS_Store
+Thumbs.db
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+*.log
+logs/

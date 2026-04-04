@@ -1,0 +1,98 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# DOCKER COMPOSE — Ambiente de desenvolvimento local
+#
+# Sobe 3 serviços:
+#   postgres → banco de dados principal
+#   redis    → cache e sessões
+#   api      → backend .NET (opcional — você pode rodar fora do Docker também)
+#
+# COMANDOS ÚTEIS:
+#   Subir tudo:              docker-compose up -d
+#   Subir só o banco e redis: docker-compose up -d postgres redis
+#   Ver logs da API:         docker-compose logs -f api
+#   Derrubar tudo:           docker-compose down
+#   Derrubar e apagar dados: docker-compose down -v
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # POSTGRESQL
+  # ───────────────────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine          # alpine = imagem menor, mais rápida de baixar
+    container_name: deliveryconnected_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: deliveryconnected
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"                    # expõe pro host — você pode conectar com DBeaver/pgAdmin
+    volumes:
+      - postgres_data:/var/lib/postgresql/data   # dados persistem entre restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d deliveryconnected"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # REDIS
+  # ───────────────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: deliveryconnected_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes   # persistência em disco (AOF)
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # API .NET
+  #
+  # Em desenvolvimento você normalmente vai rodar a API fora do Docker
+  # (com `dotnet run` ou pelo Visual Studio/Rider) porque é mais rápido
+  # para hot-reload. Mas deixamos aqui para quando quiser testar tudo junto.
+  #
+  # Para usar: docker-compose up -d (sobe os 3)
+  # Para usar só o banco: docker-compose up -d postgres redis
+  # ───────────────────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deliveryconnected_api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=deliveryconnected;Username=postgres;Password=postgres"
+      ConnectionStrings__Redis: "redis:6379"
+      Jwt__SecretKey: "dev-secret-key-troque-em-producao-min-32-chars"
+      Jwt__Issuer: "DeliveryConnected.API"
+      Jwt__Audience: "DeliveryConnected.Client"
+      Jwt__ExpiresInHours: "24"
+    depends_on:
+      postgres:
+        condition: service_healthy    # só sobe depois do postgres estar saudável
+      redis:
+        condition: service_healthy
+    profiles:
+      - full                          # só sobe com: docker-compose --profile full up -d
+
+# ─────────────────────────────────────────────────────────────────────────────
+# VOLUMES — dados persistidos entre restarts do container
+# ─────────────────────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+  redis_data:
